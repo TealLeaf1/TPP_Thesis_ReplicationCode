@@ -1,6 +1,6 @@
 # TPP Thesis — Replication Code
 
-Replication code for the MA thesis **"ორპარტიული სისტემის რღვევა თაივანში: ვინ არიან თაივანის სახალხო პარტიის მხარდამჭერები?"** ("The Disruption of the Two-Party System in Taiwan: Who Are the Supporters of the Taiwan People's Party?"), based on the **Taiwan's Election and Democratization Study (TEDS) 2024**.
+Replication code for the MA thesis **"The Disruption of the Two-Party System in Taiwan: Who Are the Supporters of the Taiwan People's Party?"**, based on the **Taiwan's Election and Democratization Study (TEDS) 2024**.
 
 Author: Teimuraz Kobakhidze
 Institution: Ilia State University, MA in Political Science and International Relations
@@ -128,7 +128,7 @@ In RStudio, the easiest way: open the script you want to run, then **Session →
 
 If you use this code or build on the thesis, please cite:
 
-> Kobakhidze, T. (2026). *ორპარტიული სისტემის რღვევა თაივანში: ვინ არიან თაივანის სახალხო პარტიის მხარდამჭერები?* [The Disruption of the Two-Party System in Taiwan: Who Are the Supporters of the Taiwan People's Party?]. MA thesis, Ilia State University, Tbilisi.
+> Kobakhidze, T. (2026). *The Disruption of the Two-Party System in Taiwan: Who Are the Supporters of the Taiwan People's Party?* MA thesis, Ilia State University, Tbilisi.
 
 ---
 
