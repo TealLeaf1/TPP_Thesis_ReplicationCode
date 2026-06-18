@@ -95,7 +95,7 @@ chart_5_2 <- ggplot(identity_pct,
   scale_fill_manual(
     values = party_colors,
     labels = c(
-      KMT     = "კუომინგტანგი",
+      KMT     = "კუომინტანგი",
       DPP     = "დემოკრატიული პროგრესული პარტია",
       TPP     = "თაივანის სახალხო პარტია",
       Neutral = "ნეიტრალური/არ ვიცი/უარი პასუხზე"
