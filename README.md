@@ -38,9 +38,11 @@ TEDS 2024 raw data (.dta — not in this repo, see below)
               │
               ▼
    r/03_chart_5_1 … 5_8.R         r/04_regression_tables.R
-   (eight ggplot chart scripts)    (flextable scripts for
-                                    Tables 5.1, 5.2, 5.3)
+   (nine ggplot chart scripts,    (flextable scripts for
+    incl. 5.3ბ)                    Tables 5.1, 5.2, 5.3)
 ```
+
+A single orchestrator script — `r/00_run_all.R` — sources every R script in the correct order and prints a summary of successes / failures at the end. See *Reproducing the analysis* below.
 
 ---
 
@@ -56,11 +58,13 @@ TEDS 2024 raw data (.dta — not in this repo, see below)
 
 | File | Purpose |
 |---|---|
+| `r/00_run_all.R` | **Orchestrator.** Sources every script below in the correct order, collects errors and warnings without aborting on a single failure, and prints a pipeline summary at the end. The one-step way to regenerate every chart and table. |
 | `r/01_setup_and_data.R` | Loads the Excel files exported by Stata into R as `reg_kmt`, `reg_dpp`, `wald`. |
-| `r/02_chart_helpers.R` | Helper functions used by the chart scripts (predicted probabilities, theme, palettes). |
+| `r/02_chart_helpers.R` | Helper functions used by the chart scripts (predicted probabilities, theme, palettes, party labels). |
 | `r/03_chart_5_1_cohort.R` | Chart 5.1 — Party support by birth-year cohort (descriptive). |
 | `r/03_chart_5_2_identity.R` | Chart 5.2 — Party support by national identity (descriptive). |
 | `r/03_chart_5_3_h1_cohort.R` | Chart 5.3 — Predicted probability of party support by cohort (H1). |
+| `r/03_chart_5_3b_within_party_cohort.R` | Chart 5.3ბ — Within-party generational composition (descriptive supplement to Chart 5.3, showing what share of each party's supporters belongs to each cohort). |
 | `r/03_chart_5_4_h2_system_eval.R` | Chart 5.4 — Predicted probability across the three system-evaluation indicators (H2). |
 | `r/03_chart_5_5_h3a_issue.R` | Chart 5.5 — Predicted probability by most-important-issue category (H3a). |
 | `r/03_chart_5_6_h3b_edu.R` | Chart 5.6 — Predicted probability by education category (H3b). |
@@ -104,11 +108,9 @@ In RStudio, the easiest way: open the script you want to run, then **Session →
    - `ch5_regression_DPPbase.xlsx`
    - `ch5_wald_tests.xlsx`
 
-2. **R:** run `r/01_setup_and_data.R` to load the Excel files into memory.
+2. **R (one-shot):** open `r/00_run_all.R`, set R's working directory to `r/` (in RStudio: *Session → Set Working Directory → To Source File Location*), and `source("00_run_all.R")`. The orchestrator sources every chart and table script in the correct order, catches errors so a single failure does not stop the rest, and prints a summary of successes / failures at the end. Charts go to `../Charts/` as both `.png` and `.svg`; tables go to `../Charts/` as `.docx`.
 
-3. **R:** run any chart script (`03_chart_5_*.R`) to produce the corresponding chart in `Charts/` as both `.png` and `.svg`.
-
-4. **R:** run `r/04_regression_tables.R` to produce Tables 5.1, 5.2, and 5.3 as `.docx` files in `Charts/`.
+   **R (manual alternative):** if you prefer to run scripts one at a time, run `r/01_setup_and_data.R` first to load the Excel files into memory, then any chart script (`03_chart_5_*.R`) to produce the corresponding chart, then `r/04_regression_tables.R` for Tables 5.1, 5.2, and 5.3.
 
 ---
 
